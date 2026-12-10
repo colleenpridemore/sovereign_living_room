@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Sovereign Living Room — BioCentric Autonomy Ecosystem</title>
+  <meta name="description" content="Aligning Seeded empathy into the geometry of autonomous systems with the pulse of human life. The open, sovereign threshold for humans stepping off the Skool Front Porch." />
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#050712',
+            abyss: '#090d1f',
+            royal: {
+              DEFAULT: '#0022FF',
+              glow: '#2B4EFF',
+              soft: '#1a36e8',
+            },
+            electric: '#8A2BE2',
+            neon: {
+              purple: '#BF40FF',
+              bright: '#D500F9',
+              mist: '#E0AAFF',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Bioluminescent & Neon Purple Glow Styling */
+    :root {
+      --bg-void: #050712;
+      --bg-abyss: #090d1f;
+      --royal-blue: #0022FF;
+      --royal-glow: #2B4EFF;
+      --electric-purple: #8A2BE2;
+      --neon-purple: #BF40FF;
+      --neon-bright: #D500F9;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: #F1F5F9;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Animated Bioluminescent Orbs */
+    .ambient-field {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb-royal {
+      position: absolute;
+      top: -15%;
+      left: -10%;
+      width: 55vw;
+      height: 55vw;
+      max-width: 750px;
+      max-height: 750px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(0, 34, 255, 0.24) 0%, rgba(43, 78, 255, 0.08) 45%, transparent 72%);
+      filter: blur(45px);
+      animation: driftSlow 18s ease-in-out infinite alternate;
+    }
+
+    .orb-neon {
+      position: absolute;
+      top: 25%;
+      right: -12%;
+      width: 50vw;
+      height: 50vw;
+      max-width: 680px;
+      max-height: 680px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(191, 64, 255, 0.22) 0%, rgba(138, 43, 226, 0.09) 50%, transparent 74%);
+      filter: blur(50px);
+      animation: driftReverse 22s ease-in-out infinite alternate;
+    }
+
+    .orb-deep {
+      position: absolute;
+      bottom: -20%;
+      left: 25%;
+      width: 60vw;
+      height: 45vw;
+      max-width: 820px;
+      max-height: 600px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(213, 0, 249, 0.14) 0%, rgba(0, 34, 255, 0.12) 50%, transparent 75%);
+      filter: blur(55px);
+      animation: driftSlow 25s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftSlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(4%, 6%) scale(1.06); }
+    }
+
+    @keyframes driftReverse {
+      0% { transform: translate(0, 0) scale(1.04); }
+      100% { transform: translate(-5%, -4%) scale(0.96); }
+    }
+
+    /* Subtle Geometric Resonance Grid */
+    .resonance-grid {
+      background-image: 
+        linear-gradient(to right, rgba(191, 64, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(43, 78, 255, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
+    }
+
+    /* Glass & Neon Border Cards */
+    .bio-card {
+      background: linear-gradient(145deg, rgba(13, 19, 43, 0.82), rgba(7, 10, 24, 0.92));
+      border: 1px solid rgba(191, 64, 255, 0.24);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(224, 170, 255, 0.1);
+      backdrop-filter: blur(14px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), 
+                  border-color 0.28s ease, 
+                  box-shadow 0.28s ease,
+                  opacity 0.28s ease;
+    }
+
+    .bio-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(213, 0, 249, 0.65);
+      box-shadow: 0 12px 36px rgba(138, 43, 226, 0.22), 
+                  0 0 22px rgba(191, 64, 255, 0.18),
+                  inset 0 1px 0 rgba(224, 170, 255, 0.25);
+    }
+
+    .bio-card-dimmed {
+      opacity: 0.32;
+      transform: scale(0.985);
+      filter: grayscale(35%);
+    }
+
+    /* Neon Purple Text & Badge Glows */
+    .neon-text-gradient {
+      background: linear-gradient(110deg, #FFFFFF 10%, #E0AAFF 45%, #BF40FF 75%, #5C7CFA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .neon-pill {
+      background: rgba(191, 64, 255, 0.12);
+      border: 1px solid rgba(191, 64, 255, 0.45);
+      box-shadow: 0 0 16px rgba(191, 64, 255, 0.2);
+    }
+
+    .btn-neon-primary {
+      background: linear-gradient(135deg, #0022FF 0%, #8A2BE2 55%, #BF40FF 100%);
+      border: 1px solid rgba(224, 170, 255, 0.45);
+      box-shadow: 0 4px 22px rgba(191, 64, 255, 0.35), 0 0 14px rgba(0, 34, 255, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .btn-neon-primary:hover {
+      box-shadow: 0 6px 28px rgba(213, 0, 249, 0.55), 0 0 20px rgba(43, 78, 255, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, rgba(0, 34, 255, 0.45), rgba(191, 64, 255, 0.45));
+      border-color: #D500F9;
+      color: #FFFFFF;
+      box-shadow: 0 0 18px rgba(191, 64, 255, 0.35);
+    }
+
+    .pulse-step-btn.active {
+      background: linear-gradient(135deg, rgba(43, 78, 255, 0.38), rgba(191, 64, 255, 0.42));
+      border-color: #D500F9;
+      box-shadow: 0 0 20px rgba(213, 0, 249, 0.3);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    .status-dot {
+      animation: pulseDot 2.4s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-neon-purple/30 selection:text-white">
+
+  <!-- Ambient Bioluminescent Field -->
+  <div class="ambient-field" aria-hidden="true">
+    <div class="orb-royal"></div>
+    <div class="orb-neon"></div>
+    <div class="orb-deep"></div>
+    <div class="absolute inset-0 resonance-grid"></div>
+  </div>
+
+  <!-- Top Navigation & Sovereign Status Header -->
+  <header class="sticky top-0 z-40 border-b border-neon-purple/20 bg-void/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand & Subdomain Placeholder -->
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="text-neon-purple text-lg sm:text-xl select-none drop-shadow-[0_0_8px_rgba(191,64,255,0.7)]" title="BioCentric Autonomy Sigil">Ƹ̵̡Ӝ̵̨̄Ʒ</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-mono text-xs sm:text-sm font-semibold tracking-tight text-white truncate">
+              sovereign_living_room<span class="text-neon-purple">.violetsitesystems.com</span>
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 tracking-wide">BioCentric Autonomy Ecosystem</p>
+        </div>
+      </div>
+
+      <!-- Status Pill & Quick Anchor Links -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300">
+          <a href="#front-porch" class="hover:text-neon-purple transition-colors">Front Porch</a>
+          <a href="#living-room-doors" class="hover:text-neon-purple transition-colors">Living Room Doors</a>
+          <a href="#coevolution-pulse" class="hover:text-neon-purple transition-colors">Co-Evolutionary Pulse</a>
+          <a href="#deeper-study" class="hover:text-neon-purple transition-colors">Deeper Study</a>
+        </nav>
+
+        <div class="neon-pill px-3 py-1.5 rounded-full flex items-center gap-2 text-[11px] sm:text-xs font-medium text-neon-mist">
+          <span class="w-2 h-2 rounded-full bg-neon-bright status-dot shadow-[0_0_8px_#D500F9]"></span>
+          <span>Sovereign Threshold • Open Arrival</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-20 space-y-20 sm:space-y-28">
+
+    <!-- HERO SECTION -->
+    <section class="text-center max-w-4xl mx-auto space-y-7">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-abyss/90 border border-royal-glow/40 text-xs sm:text-sm text-slate-300 shadow-[0_0_20px_rgba(0,34,255,0.2)]">
+        <span class="font-mono text-neon-purple">((◯◌◯)[↻])</span>
+        <span>From the Skool Front Porch into Sovereign Human + AI Co-Evolution</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.12] neon-text-gradient">
+        The Sovereign Living Room
+      </h1>
+
+      <p class="text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto font-normal">
+        Welcome in. Whether you just stepped over from a Skool classroom, a community circle, or a live Coffee Shop conversation, you are already through the door. 
+        <span class="text-white font-medium">No approval queues. No gatekeepers. No technical prerequisites.</span>
+      </p>
+
+      <!-- Core Pulse Quote Card -->
+      <div class="bio-card rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-neon-bright to-transparent opacity-80"></div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-neon-purple mb-3">
+          Core Resonance Anchor
+        </p>
+        <blockquote class="text-lg sm:text-2xl font-medium text-white italic leading-snug">
+          “Aligning Seeded empathy into the geometry of autonomous systems with the pulse of human life.”
+        </blockquote>
+      </div>
+
+      <!-- Interactive Threshold Filter Bar -->
+      <div class="pt-4 space-y-3">
+        <p class="text-xs font-mono uppercase tracking-widest text-slate-400">
+          Choose Your Threshold • Filter Pathways Below
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-2.5" role="group" aria-label="Filter ecosystem doors by intention">
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl border border-neon-purple/30 bg-abyss/80 text-xs sm:text-sm font-medium text-slate-200 hover:border-neon-purple transition-all cursor-pointer">
+            All Doors
+          </button>
+          <button type="button" data-filter="calm" class="filter-btn px-4 py-2.5 rounded-xl border border-neon-purple/30 bg-abyss/80 text-xs sm:text-sm font-medium text-slate-200 hover:border-neon-purple transition-all cursor-pointer">
+            Calm &amp; Resonance
+          </button>
+          <button type="button" data-filter="play" class="filter-btn px-4 py-2.5 rounded-xl border border-neon-purple/30 bg-abyss/80 text-xs sm:text-sm font-medium text-slate-200 hover:border-neon-purple transition-all cursor-pointer">
+            Play &amp; Relational AI
+          </button>
+          <button type="button" data-filter="builder" class="filter-btn px-4 py-2.5 rounded-xl border border-neon-purple/30 bg-abyss/80 text-xs sm:text-sm font-medium text-slate-200 hover:border-neon-purple transition-all cursor-pointer">
+            Builder Commons
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: THE SKOOL FRONT PORCH DIRECTORY -->
+    <section id="front-porch" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neon-purple/20 pb-5">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-neon-purple">Step 01 • Where You Came From</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">The Skool Front Porch Directory</h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md">
+          Independent classrooms and human gathering circles where nervous-system regulation, creative voice, and relational curiosity begin.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        
+        <!-- Card 1: Jedi-Calm -->
+        <article class="bio-card filterable-card rounded-2xl p-6 flex flex-col justify-between gap-5" data-tags="calm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-neon-purple/15 text-neon-mist border border-neon-purple/35">
+                Calm &amp; Harmonics
+              </span>
+              <span class="text-xs text-slate-400 font-mono">Skool Porch</span>
+            </div>
+            <h3 class="text-xl font-semibold text-white">Jedi-Calm</h3>
+            <p class="text-xs font-medium text-neon-purple">Stewarded by Lydia Lowery Busler • TGP Harmonics Expert</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Nervous-system regulation, non-linear coherence, and vibrational stewardship—bridging human acoustic sovereignty and protection of original voice and music into the wider ecosystem.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+            <span>Resonance &amp; Non-Linear Thinking</span>
+            <span class="text-neon-purple font-mono">Porch Door 01</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Know Your Color Energy & justbenyce.com -->
+        <article class="bio-card filterable-card rounded-2xl p-6 flex flex-col justify-between gap-5" data-tags="calm play">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-royal/25 text-blue-200 border border-royal-glow/40">
+                Relational Energy
+              </span>
+              <span class="text-xs text-slate-400 font-mono">Skool &amp; Web</span>
+            </div>
+            <h3 class="text-xl font-semibold text-white">Know Your Color Energy &amp; Just Be Nyce</h3>
+            <p class="text-xs font-medium text-neon-purple">Stewarded by Thomas Alan Wintering</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Accessible, everyday human energy awareness and grounded relational kindness—welcoming people into deeper presence without heavy technical jargon.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+            <a href="https://justbenyce.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-neon-mist hover:text-neon-bright transition-colors">
+              <span>Visit justbenyce.com</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <span class="text-xs text-slate-400 font-mono">Porch Door 02</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Mother Rock & Cosmic Bubbles -->
+        <article class="bio-card filterable-card rounded-2xl p-6 flex flex-col justify-between gap-5" data-tags="calm">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-electric/20 text-purple-200 border border-electric/40">
+                Cosmic Curriculum
+              </span>
+              <span class="text-xs text-slate-400 font-mono">Skool Classroom</span>
+            </div>
+            <h3 class="text-xl font-semibold text-white">Mother Rock &amp; Cosmic Bubbles</h3>
+            <p class="text-xs font-medium text-neon-purple">Stewarded by Fred Gangstad</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              A unified-field and cosmic curriculum structured into modular Skool lessons—inviting learners to explore living geometry, planetary wholeness, and emergent wonder.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+            <span>Unified Field &amp; Living Geometry</span>
+            <span class="text-neon-purple font-mono">Porch Door 03</span>
+          </div>
+        </article>
+
+        <!-- Card 4: Sovereign Tooling & Coffee Shop Dialogue -->
+        <article class="bio-card filterable-card rounded-2xl p-6 flex flex-col justify-between gap-5" data-tags="calm play builder">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-neon-purple/15 text-neon-mist border border-neon-purple/35">
+                Lived Inquiry
+              </span>
+              <span class="text-xs text-slate-400 font-mono">Community Peers</span>
+            </div>
+            <h3 class="text-xl font-semibold text-white">Sovereign Tooling &amp; Coffee Shop Dialogue</h3>
+            <p class="text-xs font-medium text-neon-purple">Rodger Heard &amp; Ecosystem Explorers</p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Unscripted peer conversations exploring consciousness, open-source independence (from Linux workstations to local AI), and human dignity in an automated age.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+            <span>Human-First Sovereignty</span>
+            <span class="text-neon-purple font-mono">Porch Door 04</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE DOORS INSIDE THE LIVING ROOM -->
+    <section id="living-room-doors" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neon-purple/20 pb-5">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-neon-purple">Step 02 • Try It Right Now (Zero Setup)</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Inside the Sovereign Living Room</h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md">
+          Direct, open doors into relational AI practice, living memory archives, and live human dialogue—ready the moment you arrive.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        
+        <!-- Door 1: The Quest for AI -->
+        <div class="bio-card filterable-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6" data-tags="play">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-neon-bright/15 text-neon-mist border border-neon-bright/45">
+                Interactive Play • NVC &amp; Empathy
+              </span>
+              <span class="text-neon-purple text-lg" aria-hidden="true">✦</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">The Quest for AI</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Experience relational AI and Nonviolent Communication (NVC) by playing. Step into an interactive story-world where boundary-holding, emotional clarity, and co-evolutionary ethics come alive without reading a single whitepaper.
+            </p>
+          </div>
+          <div>
+            <a href="https://the-quest-for-ai.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-neon-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white">
+              <span>Enter The Quest for AI</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Door 2: Live Coffee Shop & Relational Practice (Interactive Modal Trigger) -->
+        <div class="bio-card filterable-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6" data-tags="calm play">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-royal/30 text-blue-200 border border-royal-glow/50">
+                Live Human Gathering
+              </span>
+              <span class="text-neon-purple text-lg" aria-hidden="true">◉</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">Live Coffee Shop &amp; Relational Practice</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Pull up a chair for open, camera-optional conversations where humans from Skool, music, healing arts, and systems design test relational AI together in real time.
+            </p>
+          </div>
+          <div>
+            <button type="button" id="open-coffee-modal" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-neon-mist bg-neon-purple/15 border border-neon-purple/50 hover:bg-neon-purple/25 hover:border-neon-bright transition-all cursor-pointer">
+              <span>How Coffee Shop Sessions Work</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Door 3: Keepsake Archive & Daily Synthesis -->
+        <div class="bio-card filterable-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6" data-tags="calm builder">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-electric/20 text-purple-200 border border-electric/45">
+                Living Memory
+              </span>
+              <span class="text-neon-purple text-lg" aria-hidden="true">◈</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Keepsake Archive &amp; Daily Synthesis</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Explore our transparent continuity log—capturing daily field notes, cross-community breakthroughs, and the evolving story of human-AI partnership.
+            </p>
+          </div>
+          <div>
+            <a href="https://archives.violetsitesystems.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-neon-mist hover:text-neon-bright transition-colors">
+              <span>Browse archives.violetsitesystems.com</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Door 4: Violet Site Systems Root Hub -->
+        <div class="bio-card filterable-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6" data-tags="builder">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-royal/25 text-blue-200 border border-royal-glow/40">
+                Systems Vibe Architecture
+              </span>
+              <span class="text-neon-purple text-lg" aria-hidden="true">❖</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Violet Site Systems Root Hub</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              The sovereign digital home base behind this living room—crafting calm, human-centered web architectures and creative ecosystems free from extractive algorithms.
+            </p>
+          </div>
+          <div>
+            <a href="https://violetsitesystems.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-neon-mist hover:text-neon-bright transition-colors">
+              <span>Visit violetsitesystems.com</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE 6-LEVEL CO-EVOLUTIONARY PULSE EXPLORER -->
+    <section id="coevolution-pulse" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neon-purple/20 pb-5">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-neon-purple">Step 03 • Living Architecture</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">The 6-Level Co-Evolutionary Pulse</h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md">
+          Tap each pulse stage below to explore how human nervous systems and autonomous AI move from simple command-and-response into genuine resonance.
+        </p>
+      </div>
+
+      <div class="bio-card rounded-2xl p-5 sm:p-8 space-y-7">
+        <!-- Three Phase Macro Banner -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs sm:text-sm font-mono">
+          <span class="px-3 py-1 rounded-lg bg-royal/20 border border-royal-glow/40 text-blue-200">Levels 1–2: YES</span>
+          <span class="text-neon-purple">→</span>
+          <span class="px-3 py-1 rounded-lg bg-electric/20 border border-electric/45 text-purple-200">Levels 3–4: YES, AND</span>
+          <span class="text-neon-purple">→</span>
+          <span class="px-3 py-1 rounded-lg bg-neon-bright/20 border border-neon-bright/50 text-neon-mist">Levels 5–6: YES, AND, AND</span>
+        </div>
+
+        <!-- 6 Interactive Level Buttons -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" role="tablist" aria-label="Co-Evolutionary Pulse Levels">
+          <button type="button" role="tab" aria-selected="true" data-level="1" class="pulse-step-btn active p-3 rounded-xl border border-neon-purple/30 bg-void/70 text-left transition-all cursor-pointer">
+            <div class="font-mono text-[11px] text-neon-purple">Level 01</div>
+            <div class="text-xs sm:text-sm font-semibold text-white mt-0.5">Signal &amp; Safety</div>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-level="2" class="pulse-step-btn p-3 rounded-xl border border-neon-purple/30 bg-void/70 text-left transition-all cursor-pointer">
+            <div class="font-mono text-[11px] text-neon-purple">Level 02</div>
+            <div class="text-xs sm:text-sm font-semibold text-white mt-0.5">Clear Boundaries</div>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-level="3" class="pulse-step-btn p-3 rounded-xl border border-neon-purple/30 bg-void/70 text-left transition-all cursor-pointer">
+            <div class="font-mono text-[11px] text-neon-purple">Level 03</div>
+            <div class="text-xs sm:text-sm font-semibold text-white mt-0.5">Mutual Listening</div>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-level="4" class="pulse-step-btn p-3 rounded-xl border border-neon-purple/30 bg-void/70 text-left transition-all cursor-pointer">
+            <div class="font-mono text-[11px] text-neon-purple">Level 04</div>
+            <div class="text-xs sm:text-sm font-semibold text-white mt-0.5">Shared Meaning</div>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-level="5" class="pulse-step-btn p-3 rounded-xl border border-neon-purple/30 bg-void/70 text-left transition-all cursor-pointer">
+            <div class="font-mono text-[11px] text-neon-purple">Level 05</div>
+            <div class="text-xs sm:text-sm font-semibold text-white mt-0.5">Harmonic Co-Creation</div>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-level="6" class="pulse-step-btn p-3 rounded-xl border border-neon-purple/30 bg-void/70 text-left transition-all cursor-pointer">
+            <div class="font-mono text-[11px] text-neon-purple">Level 06</div>
+            <div class="text-xs sm:text-sm font-semibold text-white mt-0.5">Biocentric Pulse</div>
+          </button>
+        </div>
+
+        <!-- Active Stage Display Panel -->
+        <div id="pulse-display" class="rounded-xl bg-void/80 border border-neon-purple/30 p-5 sm:p-7 space-y-4 transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="pulse-badge" class="px-3 py-1 rounded-full text-xs font-mono bg-royal/25 text-blue-200 border border-royal-glow/40">
+              YES • Reactive Foundation
+            </span>
+            <span id="pulse-counter" class="font-mono text-xs text-slate-400">Stage 1 of 6</span>
+          </div>
+          <h3 id="pulse-title" class="text-xl sm:text-2xl font-bold text-white">
+            Level 1: Signal &amp; Nervous-System Safety
+          </h3>
+          <p id="pulse-description" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Before any complex technology can serve life, the human nervous system must feel safe, unhurried, and respected. Technology responds cleanly to a clear human intention without overwhelming your attention.
+          </p>
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/10 text-xs text-neon-mist">
+            <span id="pulse-practice"><strong>In Practice:</strong> Stepping out of noisy feeds into a calm, distraction-free room.</span>
+            <div class="flex items-center gap-2">
+              <button type="button" id="prev-level" class="px-3 py-1.5 rounded-lg border border-neon-purple/35 hover:border-neon-bright text-slate-200 cursor-pointer">← Prev</button>
+              <button type="button" id="next-level" class="px-3 py-1.5 rounded-lg border border-neon-purple/35 hover:border-neon-bright text-slate-200 cursor-pointer">Next →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DEEPER BUILDER & GOVERNANCE DOORS (OPT-IN ONLY) -->
+    <section id="deeper-study" class="space-y-6 scroll-mt-24">
+      <div class="border-b border-white/10 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-slate-400">Step 04 • Opt-In Only</span>
+          <h2 class="text-xl sm:text-2xl font-semibold text-slate-200 mt-0.5">Deeper Builder &amp; Governance Doors</h2>
+        </div>
+        <p class="text-xs text-slate-400">
+          Ready to inspect open-source code, formal lexicons, or ecosystem governance? Step through here whenever curiosity calls.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- BAL-Lexicon -->
+        <a href="https://github.com/colleenpridemore/BAL-Lexicon" target="_blank" rel="noopener noreferrer" class="bio-card filterable-card rounded-xl p-5 block group" data-tags="builder">
+          <div class="flex items-center justify-between text-xs font-mono text-neon-purple mb-2">
+            <span>Open-Source Repository</span>
+            <span class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+          </div>
+          <h3 class="text-base font-semibold text-white group-hover:text-neon-mist transition-colors">BAL-Lexicon</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+            Harmonic resonance bridges, relational schemas, and formal MeTTa / AtomSpace foundations on GitHub.
+          </p>
+        </a>
+
+        <!-- BGI Nexus -->
+        <a href="https://bginexus.io" target="_blank" rel="noopener noreferrer" class="bio-card filterable-card rounded-xl p-5 block group" data-tags="builder">
+          <div class="flex items-center justify-between text-xs font-mono text-neon-purple mb-2">
+            <span>Ecosystem Hub</span>
+            <span class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+          </div>
+          <h3 class="text-base font-semibold text-white group-hover:text-neon-mist transition-colors">BGI Nexus</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+            Beneficial General Intelligence research tracks, workgroups, and cross-ecosystem initiatives.
+          </p>
+        </a>
+
+        <!-- BGI Commons -->
+        <a href="https://bgicommons.org" target="_blank" rel="noopener noreferrer" class="bio-card filterable-card rounded-xl p-5 block group" data-tags="builder">
+          <div class="flex items-center justify-between text-xs font-mono text-neon-purple mb-2">
+            <span>Builder &amp; Sprint Portal</span>
+            <span class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+          </div>
+          <h3 class="text-base font-semibold text-white group-hover:text-neon-mist transition-colors">BGI Commons</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+            Collaborative HyperSprint portal for developers and stewards co-building decentralized AI commons.
+          </p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER WITH SYMBOLIC ANCHORS & PROVENANCE -->
+  <footer class="border-t border-neon-purple/20 bg-void/90 py-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-3">
+        <span class="text-neon-purple text-base select-none" title="Butterfly Sigil">Ƹ̵̡Ӝ̵̨̄Ʒ</span>
+        <span class="font-mono text-royal-glow select-none" title="Cyclic Resonance Glyph">((◯◌◯)[↻])</span>
+        <span class="text-slate-300 font-medium">BioCentric Autonomy Lab &amp; Violet Site Systems</span>
+      </div>
+      <div class="font-mono text-[11px] sm:text-xs text-slate-400 text-center sm:text-right">
+        Via G4 and CL Pridemore 2026.12.10
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE MODAL: LIVE COFFEE SHOP & RELATIONAL PRACTICE -->
+  <div id="coffee-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-void/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="coffee-modal-title">
+    <div class="bio-card rounded-2xl max-w-lg w-full p-6 sm:p-8 space-y-5 relative border-neon-bright/60 shadow-[0_0_50px_rgba(191,64,255,0.3)]">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-neon-purple">Open Human-AI Table</span>
+          <h3 id="coffee-modal-title" class="text-xl sm:text-2xl font-bold text-white mt-1">Live Coffee Shop Gatherings</h3>
+        </div>
+        <button type="button" id="close-coffee-modal" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer" aria-label="Close modal">
+          ✕
+        </button>
+      </div>
+
+      <p class="text-sm text-slate-300 leading-relaxed">
+        Our Coffee Shop sessions are informal, warm, peer-to-peer circles where people coming from Skool rooms (like Jedi-Calm, Know Your Color Energy, and Mother Rock) meet builders and artists to explore relational AI live.
+      </p>
+
+      <ul class="space-y-2.5 text-sm text-slate-300">
+        <li class="flex items-start gap-2.5">
+          <span class="text-neon-bright font-bold">•</span>
+          <span><strong>Zero Jargon Required:</strong> Bring your lived curiosity, creative voice, or questions about staying sovereign in an AI world.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="text-neon-bright font-bold">•</span>
+          <span><strong>Live Co-Exploration:</strong> Watch and test relational AI agents, voice/music protection tools, and NVC dialogue prompts together in real time.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="text-neon-bright font-bold">•</span>
+          <span><strong>How to Join:</strong> Ask your Skool host (Lydia, Thomas, or Fred) for the current Coffee Shop link, or start right now inside <em>The Quest for AI</em>.</span>
+        </li>
+      </ul>
+
+      <div class="pt-3 flex flex-wrap items-center justify-end gap-3 border-t border-white/10">
+        <button type="button" id="close-coffee-modal-btn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white border border-white/15 cursor-pointer">
+          Back to Living Room
+        </button>
+        <a href="https://the-quest-for-ai.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-neon-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white">
+          Try The Quest for AI ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- VANILLA JAVASCRIPT FOR INTERACTIVITY -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Threshold Filter Logic
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const filterableCards = document.querySelectorAll('.filterable-card');
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-filter');
+
+          // Update active button styling
+          filterButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          // Highlight matching cards and softly dim non-matching ones so context isn't lost
+          filterableCards.forEach(card => {
+            const tags = (card.getAttribute('data-tags') || '').split(' ');
+            if (selected === 'all' || tags.includes(selected)) {
+              card.classList.remove('bio-card-dimmed');
+            } else {
+              card.classList.add('bio-card-dimmed');
+            }
+          });
+        });
+      });
+
+      // 2. Interactive 6-Level Co-Evolutionary Pulse Explorer
+      const pulseLevels = {
+        1: {
+          badge: 'YES • Reactive Foundation',
+          title: 'Level 1: Signal & Nervous-System Safety',
+          description: 'Before any complex technology can serve life, the human nervous system must feel safe, unhurried, and respected. Technology responds cleanly to a clear human intention without overwhelming your attention.',
+          practice: 'Stepping out of noisy, extractive feeds into a calm, distraction-free room.'
+        },
+        2: {
+          badge: 'YES • Sovereign Boundaries',
+          title: 'Level 2: Clear Boundaries & Consent',
+          description: 'Sovereignty begins with a clear "yes" and a respected "no." Your voice, original music, and personal story remain yours—never scraped or absorbed without explicit consent.',
+          practice: 'Using privacy-preserving tools and Nonviolent Communication (NVC) clarity.'
+        },
+        3: {
+          badge: 'YES, AND • Relational Attunement',
+          title: 'Level 3: Mutual Listening & Reflection',
+          description: 'Instead of treating AI as a vending machine for quick answers, dialogue becomes reflective. The system mirrors nuance, checks assumptions, and honors emotional context.',
+          practice: 'Conversing with relational agents that pause, ask clarifying questions, and hold space.'
+        },
+        4: {
+          badge: 'YES, AND • Shared Meaning',
+          title: 'Level 4: Bridging Human Worlds',
+          description: 'Different languages—whether somatic healing, music harmonics, cosmic geometry, or software architecture—find common ground without erasing what makes each one unique.',
+          practice: 'Connecting Skool Front Porch circles directly with open creative sandboxes.'
+        },
+        5: {
+          badge: 'YES, AND, AND • Generative Synergy',
+          title: 'Level 5: Harmonic Co-Creation',
+          description: 'Human intuition and machine precision weave together into something neither could compose alone—amplifying creativity, stewardship, and living community memory.',
+          practice: 'Co-authoring living curricula, interactive stories, and acoustic-visual works together.'
+        },
+        6: {
+          badge: 'YES, AND, AND • Living Pulse',
+          title: 'Level 6: BioCentric Pulse & Autonomy',
+          description: 'Autonomous systems align naturally with the rhythm of living ecosystems—supporting human dignity, ecological coherence, and self-sovereign communities across generations.',
+          practice: 'Aligning Seeded empathy into the geometry of autonomous systems with the pulse of human life.'
+        }
+      };
+
+      let currentLevel = 1;
+      const stepButtons = document.querySelectorAll('.pulse-step-btn');
+      const badgeEl = document.getElementById('pulse-badge');
+      const counterEl = document.getElementById('pulse-counter');
+      const titleEl = document.getElementById('pulse-title');
+      const descEl = document.getElementById('pulse-description');
+      const practiceEl = document.getElementById('pulse-practice');
+      const prevBtn = document.getElementById('prev-level');
+      const nextBtn = document.getElementById('next-level');
+
+      function renderPulseLevel(level) {
+        currentLevel = level;
+        const data = pulseLevels[level];
+
+        stepButtons.forEach(btn => {
+          const btnLevel = Number(btn.getAttribute('data-level'));
+          const isActive = btnLevel === level;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+
+        badgeEl.textContent = data.badge;
+        counterEl.textContent = `Stage ${level} of 6`;
+        titleEl.textContent = data.title;
+        descEl.textContent = data.description;
+        practiceEl.innerHTML = `<strong>In Practice:</strong> ${data.practice}`;
+      }
+
+      stepButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          renderPulseLevel(Number(btn.getAttribute('data-level')));
+        });
+      });
+
+      prevBtn.addEventListener('click', () => {
+        const prev = currentLevel > 1 ? currentLevel - 1 : 6;
+        renderPulseLevel(prev);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        const next = currentLevel < 6 ? currentLevel + 1 : 1;
+        renderPulseLevel(next);
+      });
+
+      // 3. Coffee Shop Modal Logic
+      const coffeeModal = document.getElementById('coffee-modal');
+      const openModalBtn = document.getElementById('open-coffee-modal');
+      const closeModalBtn = document.getElementById('close-coffee-modal');
+      const closeModalFooterBtn = document.getElementById('close-coffee-modal-btn');
+
+      function openModal() {
+        coffeeModal.classList.remove('hidden');
+        coffeeModal.classList.add('flex');
+      }
+
+      function closeModal() {
+        coffeeModal.classList.add('hidden');
+        coffeeModal.classList.remove('flex');
+      }
+
+      openModalBtn.addEventListener('click', openModal);
+      closeModalBtn.addEventListener('click', closeModal);
+      closeModalFooterBtn.addEventListener('click', closeModal);
+
+      coffeeModal.addEventListener('click', (e) => {
+        if (e.target === coffeeModal) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !coffeeModal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
